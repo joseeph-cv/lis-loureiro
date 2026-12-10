@@ -113,6 +113,18 @@ section{padding:110px 0}
 .win h4{font-family:var(--serif);font-weight:600;font-size:21px;color:var(--ink);margin-top:14px;line-height:1.2}
 .win p{font-size:14px;margin-top:6px;line-height:1.55}
 
+.hacks{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.hack{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.hack .top{position:relative;aspect-ratio:16/8;overflow:hidden;background:var(--navy)}
+.hack .top img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.hack .type{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;color:#fff;padding:20px}
+.hack .type b{font-family:var(--serif);font-weight:600;font-size:78px;line-height:1;color:var(--gold)}
+.hack .type span{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);margin-top:10px}
+.hack .place{position:absolute;left:16px;top:16px;background:var(--gold);color:var(--navy2);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.hack .body{padding:22px 24px 24px}
+.hack h4{font-family:var(--serif);font-weight:600;font-size:22px;color:var(--ink);line-height:1.2}
+.hack p{font-size:14.5px;margin-top:8px;line-height:1.6}
+.hack .when{display:block;font-size:12.5px;color:var(--mut);margin-top:10px}
 /* eventos */
 .ev-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
 .events{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
@@ -239,6 +251,7 @@ dialog::backdrop{background:rgba(19,36,61,.55);backdrop-filter:blur(4px)}
   .portrait{order:-1;width:min(320px,100%)}
   .stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .events,.wins{grid-template-columns:1fr 1fr}
+  .hacks{grid-template-columns:1fr}
   .ev.wide .slot{flex-basis:50%}
   .skills{grid-template-columns:1fr 1fr}
   .award .slot{min-height:280px;order:-1}
@@ -298,6 +311,7 @@ dialog::backdrop{background:rgba(19,36,61,.55);backdrop-filter:blur(4px)}
       </div>
       <div class="badges">
         <span class="badge"><i></i>1º lugar · Prêmio Danilo Doneda (ANPD)</span>
+        <span class="badge"><i></i>1º lugar em 2 hackathons</span>
         <span class="badge"><i></i>Aprovada na OAB</span>
         <span class="badge"><i></i>Embaixadora Estudantil do Google 2026</span>
       </div>
@@ -356,6 +370,25 @@ dialog::backdrop{background:rgba(19,36,61,.55);backdrop-filter:blur(4px)}
       </div>
       <div class="slot empty" data-label="Foto da cerimônia de premiação" aria-hidden="true"></div>
     </article>
+
+    <div class="hacks">
+      <article class="hack rv">
+        <div class="top"><div class="type"><b>1º</b><span>Buildathon Replit para Negócios</span></div><span class="place">1º lugar</span></div>
+        <div class="body">
+          <h4>1º Buildathon Replit para Negócios</h4>
+          <p>Primeiro lugar com o app BackTrack, entre os 9 apps de negócio construídos e entregues em um único dia. O prêmio foi de US$ 300 em créditos Replit.</p>
+          <span class="when">Novembro de 2026</span>
+        </div>
+      </article>
+      <article class="hack rv">
+        <div class="top"><img src="assets/eventos/girlsclub-vencedores.jpg" alt="Painel de projetos vencedores com o Girls Club em 1º lugar" loading="lazy"><span class="place">1º lugar</span></div>
+        <div class="body">
+          <h4>Hackathon Mulheres de Produto</h4>
+          <p>Em 1h30, nosso time definiu o problema, estruturou o MVP e construiu no Replit o Girls Club, uma plataforma para conectar mulheres que querem viver novas experiências. Construído com Melina Nobrega, Isabella Antunes e Camila Mota.</p>
+          <span class="when">2026 · comunidade Mulheres de Produto</span>
+        </div>
+      </article>
+    </div>
 
     <div class="wins">
       <div class="win rv"><div class="ic">OAB</div><h4>Aprovada na OAB</h4><p>Aprovação no XLV Exame de Ordem, encerrando a graduação em Direito.</p></div>
@@ -522,6 +555,7 @@ dialog::backdrop{background:rgba(19,36,61,.55);backdrop-filter:blur(4px)}
     <h5>Destaques</h5>
     <ul>
       <li><b>1º lugar</b> no IV Prêmio Danilo Doneda (ANPD), entre 74 trabalhos de 51 instituições.</li>
+      <li><b>1º lugar</b> no 1º Buildathon Replit para Negócios (app BackTrack) e no hackathon Mulheres de Produto (Girls Club).</li>
       <li>Mais de 2 anos de experiência jurídica: VERT Capital (efetivada), Justiça Federal (TRF1) e advocacia.</li>
       <li>Pesquisa em IA aplicada ao Direito com a UnB/PGFN e Embaixadora Estudantil do Google 2026.</li>
     </ul>
