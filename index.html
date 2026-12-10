@@ -57,7 +57,7 @@ section{padding:110px 0}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .badge{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;color:var(--ink)}
-.badge i{font-style:normal;color:var(--gold)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block;flex:none}
 .portrait{position:relative;justify-self:center;width:min(400px,100%)}
 .portrait .ph{aspect-ratio:4/5;border-radius:220px 220px 24px 24px;overflow:hidden;background:linear-gradient(160deg,var(--navy) 0%,#2B4A73 60%,var(--gold) 140%);box-shadow:0 30px 60px rgba(29,53,87,.22);position:relative}
 .portrait .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
@@ -109,7 +109,7 @@ section{padding:110px 0}
 .award .slot.empty::before{content:"ANPD · 2026";position:absolute;left:0;right:0;bottom:34px;text-align:center;font-size:12px;font-weight:600;letter-spacing:.3em;color:var(--gold2);z-index:1}
 .wins{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
 .win{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px}
-.win .ic{width:44px;height:44px;border-radius:12px;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;font-size:20px}
+.win .ic{min-width:44px;height:44px;padding:0 10px;border-radius:12px;background:var(--cream);border:1px solid var(--gold2);display:inline-grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:15px;color:#8A6A1F;letter-spacing:.02em}
 .win h4{font-family:var(--serif);font-weight:600;font-size:21px;color:var(--ink);margin-top:14px;line-height:1.2}
 .win p{font-size:14px;margin-top:6px;line-height:1.55}
 
@@ -279,7 +279,7 @@ dialog::backdrop{background:rgba(19,36,61,.55);backdrop-filter:blur(4px)}
       <li><a href="#pesquisa">Pesquisa</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
-    <button class="btn solid sm" type="button" data-open-quick>⚡ <span>Versão rápida</span></button>
+    <button class="btn solid sm" type="button" data-open-quick><span>Versão rápida</span></button>
   </div>
 </header>
 
@@ -294,12 +294,12 @@ dialog::backdrop{background:rgba(19,36,61,.55);backdrop-filter:blur(4px)}
       <p class="desc">Bacharela em Direito, graduanda em Ciência da Computação e Assistente de Novos Negócios na VERT Capital. Pesquiso ética e inteligência artificial aplicadas ao Direito.</p>
       <div class="ctas">
         <a class="btn solid" href="#conquistas">Ver conquistas ↓</a>
-        <button class="btn" type="button" data-open-quick>⚡ Versão rápida para recrutador</button>
+        <button class="btn" type="button" data-open-quick>Versão rápida para recrutador</button>
       </div>
       <div class="badges">
-        <span class="badge"><i>🥇</i> 1º lugar · Prêmio Danilo Doneda (ANPD)</span>
-        <span class="badge"><i>⚖️</i> Aprovada na OAB</span>
-        <span class="badge"><i>✦</i> Embaixadora Estudantil do Google 2026</span>
+        <span class="badge"><i></i>1º lugar · Prêmio Danilo Doneda (ANPD)</span>
+        <span class="badge"><i></i>Aprovada na OAB</span>
+        <span class="badge"><i></i>Embaixadora Estudantil do Google 2026</span>
       </div>
     </div>
     <div class="portrait rv">
@@ -358,9 +358,9 @@ dialog::backdrop{background:rgba(19,36,61,.55);backdrop-filter:blur(4px)}
     </article>
 
     <div class="wins">
-      <div class="win rv"><div class="ic">⚖️</div><h4>Aprovada na OAB</h4><p>Aprovação no XLV Exame de Ordem, encerrando a graduação em Direito.</p></div>
-      <div class="win rv"><div class="ic">✦</div><h4>Embaixadora Estudantil do Google 2026</h4><p>Selecionada para o programa nacional, com foco em IA e no Google Gemini.</p></div>
-      <div class="win rv"><div class="ic">🤝</div><h4>Embaixadora AB2L GenZ Law</h4><p>Vertente acadêmica da Associação Brasileira de Lawtechs e Legaltechs.</p></div>
+      <div class="win rv"><div class="ic">OAB</div><h4>Aprovada na OAB</h4><p>Aprovação no XLV Exame de Ordem, encerrando a graduação em Direito.</p></div>
+      <div class="win rv"><div class="ic">G</div><h4>Embaixadora Estudantil do Google 2026</h4><p>Selecionada para o programa nacional, com foco em IA e no Google Gemini.</p></div>
+      <div class="win rv"><div class="ic">AB2L</div><h4>Embaixadora AB2L GenZ Law</h4><p>Vertente acadêmica da Associação Brasileira de Lawtechs e Legaltechs.</p></div>
     </div>
   </div>
 </section>
@@ -419,7 +419,18 @@ dialog::backdrop{background:rgba(19,36,61,.55);backdrop-filter:blur(4px)}
         </div>
       </article>
 
-      <article class="ev wide rv">
+      <article class="ev big rv">
+        <div class="slot" data-label="Sentinela"><img src="assets/eventos/hackathon-sentinela.jpg" alt="Tela inicial do Sentinela, projeto criado no Hackathon do Replit" loading="lazy" style="object-position:0 0"></div>
+        <div class="body">
+          <div class="tags"><span class="tag g">Hackathon</span><span class="tag">Replit</span></div>
+          <h4>Hackathon do Replit: Sentinela</h4>
+          <p>Idealizei e desenvolvi o MVP do Sentinela para o Hackathon do Replit: uma ferramenta que usa IA para analisar aplicações, identificar riscos de privacidade e relacionar as evidências técnicas a normas como a LGPD e o ECA Digital.</p>
+          <a class="tag" style="align-self:flex-start;margin-top:4px" href="https://sentinela-web.replit.app" target="_blank" rel="noopener">Conhecer o projeto →</a>
+          <span class="when">2026 · Replit</span>
+        </div>
+      </article>
+
+      <article class="ev rv">
         <div class="slot" data-label="Foto da Câmara dos Deputados"><img src="assets/eventos/camara.jpg" alt="Grupo do Estágio-Visita em frente ao Congresso Nacional" loading="lazy"></div>
         <div class="body">
           <div class="tags"><span class="tag">Imersão</span><span class="tag">Brasília</span></div>
@@ -504,7 +515,7 @@ dialog::backdrop{background:rgba(19,36,61,.55);backdrop-filter:blur(4px)}
 <!-- VERSÃO RÁPIDA -->
 <dialog id="quick" aria-labelledby="q-title">
   <div class="q">
-    <div class="q-top"><span class="eyebrow">Versão rápida · 30 segundos</span><button class="x" type="button" data-close aria-label="Fechar">✕</button></div>
+    <div class="q-top"><span class="eyebrow">Versão rápida · 30 segundos</span><button class="x" type="button" data-close aria-label="Fechar">×</button></div>
     <div class="q-head">
       <div class="slot" data-label=""><img src="assets/lis.jpg" alt=""></div>
       <div><h3 id="q-title">Lis Loureiro</h3><p>Bacharela em Direito (aprovada na OAB) e graduanda em Ciência da Computação · Assistente de Novos Negócios na VERT Capital</p></div>
