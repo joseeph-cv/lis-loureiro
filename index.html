@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lis Loureiro · Direito, Tecnologia e Mercado de Capitais</title>
+<meta name="description" content="Lis Loureiro: bacharela em Direito, graduanda em Ciência da Computação, 1º lugar no Prêmio Danilo Doneda (ANPD) e Embaixadora Estudantil do Google 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7F4EE; --paper:#FFFDF9; --sand:#EFE9DE; --line:#E2DACB;
+  --navy:#1D3557; --navy2:#13243D; --ink:#1B1F27; --txt:#4A4F5A; --mut:#8A8577;
+  --gold:#C9A24A; --gold2:#E8D6A6;
+  --serif:"Playfair Display",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--cream);color:var(--txt);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(247,244,238,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--navy);letter-spacing:-.5px}
+.logo span{color:var(--gold)}
+.nav ul{display:flex;gap:26px;list-style:none;margin-left:auto}
+.nav ul a{font-size:14px;color:var(--txt);font-weight:500}
+.nav ul a:hover{color:var(--navy)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:600;font-size:14px;padding:12px 22px;border-radius:999px;border:1.5px solid var(--navy);cursor:pointer;transition:transform .2s,background .2s,color .2s;background:transparent;color:var(--navy)}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--navy);color:#fff}
+.btn.solid:hover{background:var(--navy2)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy2)}
+.btn.sm{padding:9px 16px;font-size:13px}
+
+/* títulos */
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.h2{font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.08;color:var(--ink);letter-spacing:-.8px;margin-top:10px}
+.h2 em{font-style:italic;color:var(--navy)}
+.lead{font-size:18px;line-height:1.65;max-width:640px;margin-top:16px}
+section{padding:110px 0}
+.alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* hero */
+.hero{padding:80px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(56px,8vw,104px);line-height:.95;color:var(--ink);letter-spacing:-2px;margin-top:18px}
+.hero h1 span{color:var(--gold)}
+.hero .tagline{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--navy);margin-top:20px;line-height:1.4}
+.hero p.desc{font-size:17px;margin-top:16px;max-width:520px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;color:var(--ink)}
+.badge i{font-style:normal;color:var(--gold)}
+.portrait{position:relative;justify-self:center;width:min(400px,100%)}
+.portrait .ph{aspect-ratio:4/5;border-radius:220px 220px 24px 24px;overflow:hidden;background:linear-gradient(160deg,var(--navy) 0%,#2B4A73 60%,var(--gold) 140%);box-shadow:0 30px 60px rgba(29,53,87,.22);position:relative}
+.portrait .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.portrait .ring{position:absolute;inset:-16px;border:1px solid var(--gold);border-radius:236px 236px 34px 34px;z-index:-1}
+.portrait .seal{position:absolute;left:-34px;bottom:46px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px rgba(0,0,0,.08);display:flex;gap:12px;align-items:center;max-width:250px}
+.portrait .seal b{font-family:var(--serif);font-size:30px;color:var(--gold);line-height:1}
+.portrait .seal span{font-size:12.5px;line-height:1.35;color:var(--ink);font-weight:500}
+
+/* placeholder de foto */
+.slot{position:relative;background:linear-gradient(135deg,var(--sand),#E6DDCB);overflow:hidden}
+.slot img{width:100%;height:100%;object-fit:cover}
+.slot.empty::after{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:84px 16px 16px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);background-image:radial-gradient(circle at 50% 40%,rgba(201,162,74,.18) 0 30px,transparent 31px)}
+.portrait .ph.empty::after{color:rgba(255,255,255,.75);background:none;padding:16px}
+
+/* números */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+.stat{padding:34px 28px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{font-family:var(--serif);font-weight:600;font-size:46px;color:var(--navy);line-height:1;display:block}
+.stat b small{font-size:24px;color:var(--gold)}
+.stat b em{font-style:normal}
+.stat span{display:block;font-size:13.5px;margin-top:8px;line-height:1.45}
+
+/* sobre */
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:start}
+.about p{font-size:17px;margin-top:18px}
+.about p b{color:var(--ink);font-weight:600}
+.facts{display:grid;gap:12px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.fact small{display:block;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.fact div{font-weight:600;color:var(--ink);margin-top:2px;font-size:15px}
+.fact p{font-size:13.5px;margin-top:2px !important;line-height:1.45}
+
+/* conquista em destaque */
+.award{display:grid;grid-template-columns:1fr 1fr;border-radius:28px;overflow:hidden;background:var(--navy);color:#E9E4D8;margin-top:46px;box-shadow:0 30px 60px rgba(29,53,87,.2)}
+.award .txt{padding:52px 50px}
+.award .eyebrow{color:var(--gold2)}
+.award h3{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.1;color:#fff;margin-top:12px}
+.award h3 span{color:var(--gold)}
+.award p{margin-top:16px;font-size:15.5px;color:#CFD6E2}
+.award blockquote{margin-top:22px;border-left:2px solid var(--gold);padding-left:16px;font-family:var(--serif);font-style:italic;font-size:17px;color:#fff;line-height:1.45}
+.award .meta{display:flex;gap:26px;margin-top:26px}
+.award .meta b{display:block;font-family:var(--serif);font-size:32px;color:var(--gold);line-height:1}
+.award .meta span{font-size:12.5px;color:#B9C3D3}
+.award .slot{min-height:100%}
+.award .slot.empty::after{color:rgba(255,255,255,.6);background-image:radial-gradient(circle at 50% 40%,rgba(201,162,74,.3) 0 34px,transparent 35px)}
+.award .slot{background:linear-gradient(160deg,#2B4A73,#13243D)}
+.award .slot.empty::after{content:"1º";font-family:var(--serif);font-weight:600;font-size:150px;letter-spacing:0;text-transform:none;color:var(--gold);padding:0;background:radial-gradient(circle at 50% 50%,transparent 0 118px,rgba(201,162,74,.55) 119px 121px,transparent 122px),radial-gradient(circle at 50% 50%,transparent 0 134px,rgba(201,162,74,.25) 135px 136px,transparent 137px)}
+.award .slot.empty::before{content:"ANPD · 2026";position:absolute;left:0;right:0;bottom:34px;text-align:center;font-size:12px;font-weight:600;letter-spacing:.3em;color:var(--gold2);z-index:1}
+.wins{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.win{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px}
+.win .ic{width:44px;height:44px;border-radius:12px;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;font-size:20px}
+.win h4{font-family:var(--serif);font-weight:600;font-size:21px;color:var(--ink);margin-top:14px;line-height:1.2}
+.win p{font-size:14px;margin-top:6px;line-height:1.55}
+
+/* eventos */
+.ev-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.events{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.ev{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.ev:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(29,53,87,.12)}
+.ev .slot{aspect-ratio:4/3;cursor:zoom-in}
+.ev.big{grid-column:span 2}
+.ev.wide{grid-column:1/-1;flex-direction:row}
+.ev.wide .slot{flex:0 0 58%;aspect-ratio:auto;min-height:330px}
+.ev.wide .body{padding:34px 34px;justify-content:center}
+.ev.wide h4{font-size:26px}
+.ev.big .slot{aspect-ratio:16/8.4}
+.ev .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ev .tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--cream);border:1px solid var(--line);color:var(--navy)}
+.tag.g{background:#F6EED8;border-color:var(--gold2);color:#8A6A1F}
+.ev h4{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.22;color:var(--ink);margin-top:6px}
+.ev p{font-size:14px;line-height:1.55}
+.ev .when{font-size:12.5px;color:var(--mut);margin-top:auto;padding-top:8px}
+
+/* trajetória */
+.tl{margin-top:46px;position:relative}
+.tl::before{content:"";position:absolute;left:150px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.job{display:grid;grid-template-columns:150px 1fr;gap:40px;padding:0 0 34px;position:relative}
+.job .date{font-size:13px;color:var(--mut);font-weight:500;text-align:right;padding-right:28px;padding-top:4px}
+.job::after{content:"";position:absolute;left:145px;top:10px;width:11px;height:11px;border-radius:50%;background:var(--cream);border:2px solid var(--navy)}
+.job.now::after{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 5px rgba(201,162,74,.2)}
+.job .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.job .org{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--navy)}
+.job h4{font-family:var(--serif);font-weight:600;font-size:22px;color:var(--ink);margin-top:4px}
+.job p{font-size:14.5px;margin-top:8px;line-height:1.6}
+
+/* pesquisa */
+.research{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:44px}
+.rs{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:8px}
+.rs h4{font-family:var(--serif);font-weight:600;font-size:22px;color:var(--ink);line-height:1.2}
+.rs p{font-size:14.5px;line-height:1.6}
+.rs a.more{font-size:13.5px;font-weight:600;color:var(--navy);margin-top:auto;padding-top:6px}
+.rs a.more:hover{color:var(--gold)}
+
+/* competências */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.sk{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px}
+.sk h4{font-family:var(--serif);font-weight:600;font-size:20px;color:var(--ink)}
+.sk ul{list-style:none;margin-top:12px;display:flex;flex-wrap:wrap;gap:7px}
+.sk li{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--cream);border:1px solid var(--line);color:var(--ink)}
+.certs{margin-top:30px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px 26px}
+.certs h4{font-family:var(--serif);font-weight:600;font-size:20px;color:var(--ink)}
+.certs ul{list-style:none;columns:2;column-gap:40px;margin-top:10px}
+.certs li{font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line);break-inside:avoid}
+.certs li b{color:var(--ink);font-weight:600}
+
+/* contato */
+.contact{background:var(--navy);color:#DCE3EE;text-align:center;padding:110px 0}
+.contact .eyebrow{color:var(--gold2)}
+.contact h2{font-family:var(--serif);font-weight:600;font-size:clamp(40px,5.4vw,64px);color:#fff;line-height:1.05;margin-top:12px}
+.contact h2 em{color:var(--gold)}
+.contact p{max-width:560px;margin:18px auto 0;font-size:17px;color:#C7D0DE}
+.contact .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn.gold{border-color:var(--gold);color:var(--navy2)}
+.contact .info{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:34px;font-size:14.5px}
+.contact .info a:hover{color:var(--gold)}
+footer{background:var(--navy2);color:#8E9BB1;font-size:13px;text-align:center;padding:22px}
+
+/* versão rápida */
+dialog{border:0;border-radius:24px;max-width:720px;width:calc(100% - 32px);padding:0;margin:auto;background:var(--paper);color:var(--txt);box-shadow:0 40px 80px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(19,36,61,.55);backdrop-filter:blur(4px)}
+.q{padding:34px 36px}
+.q-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.q-head{display:flex;gap:18px;align-items:center;margin-top:18px}
+.q-head .slot img{object-position:50% 28%;transform:scale(1.5);transform-origin:50% 30%}
+.q-head .slot{width:76px;height:76px;border-radius:50%;flex:none;background:linear-gradient(160deg,var(--navy),var(--gold))}
+.q-head .slot.empty::after{content:"LL";font-family:var(--serif);font-size:22px;letter-spacing:0;color:#fff;background:none;padding:0}
+.q-head h3{font-family:var(--serif);font-weight:600;font-size:30px;color:var(--ink);line-height:1.1}
+.q-head p{font-size:14px}
+.q h5{font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:20px 0 8px}
+.q ul{padding-left:18px;font-size:14.5px}
+.q ul li{margin:4px 0}
+.q .chips{display:flex;flex-wrap:wrap;gap:7px}
+.q .chips span{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--cream);border:1px solid var(--line);color:var(--ink)}
+.q .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.x{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--cream);cursor:pointer;font-size:16px;color:var(--ink)}
+
+.zoom{position:fixed;inset:0;background:rgba(19,36,61,.9);display:none;place-items:center;z-index:100;padding:30px;cursor:zoom-out}
+.zoom.on{display:grid}
+.zoom img{max-height:90vh;max-width:95vw;border-radius:12px}
+
+
+/* ===== movimento ===== */
+@keyframes kb{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.09) translate(-1.5%,-1.5%)}}
+@keyframes kb2{0%{transform:scale(1.08) translate(1.5%,0)}100%{transform:scale(1) translate(0,1%)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes spinring{to{transform:rotate(360deg)}}
+.portrait .ph img{animation:kb 18s ease-in-out infinite alternate}
+.portrait .seal{animation:floaty 5s ease-in-out infinite}
+.ev .slot img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.ev.in-view .slot img{animation:kb 16s ease-in-out infinite alternate}
+.ev.in-view:nth-child(even) .slot img{animation-name:kb2;animation-duration:19s}
+.ev:hover .slot img{animation-play-state:paused;transform:scale(1.12)}
+.award .slot.empty::after{animation:floaty 6s ease-in-out infinite}
+.reel{overflow:hidden;padding:46px 0;background:var(--navy2);position:relative}
+.reel::before,.reel::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
+.reel::before{left:0;background:linear-gradient(90deg,var(--navy2),transparent)}
+.reel::after{right:0;background:linear-gradient(-90deg,var(--navy2),transparent)}
+.reel-track{display:flex;gap:22px;width:max-content;animation:slide 48s linear infinite}
+.reel:hover .reel-track{animation-play-state:paused}
+.reel figure{position:relative;flex:none;width:300px;height:220px;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .4s}
+.reel figure:nth-child(odd){transform:rotate(-2deg) translateY(6px)}
+.reel figure:nth-child(even){transform:rotate(2deg) translateY(-6px)}
+.reel figure:hover{transform:rotate(0) scale(1.06);z-index:3}
+.reel img{width:100%;height:100%;object-fit:cover}
+.reel figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;font-size:12.5px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(19,36,61,.85));letter-spacing:.02em}
+.reel-label{text-align:center;color:var(--gold2);font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;margin-bottom:26px}
+@media (max-width:640px){.reel figure{width:220px;height:165px}.reel::before,.reel::after{width:40px}}
+
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  section{padding:80px 0}
+  .hero .wrap,.about,.award{grid-template-columns:1fr}
+  .portrait{order:-1;width:min(320px,100%)}
+  .stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .events,.wins{grid-template-columns:1fr 1fr}
+  .ev.wide .slot{flex-basis:50%}
+  .skills{grid-template-columns:1fr 1fr}
+  .award .slot{min-height:280px;order:-1}
+  .nav ul{display:none}
+  .nav .btn{margin-left:auto}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .events,.wins,.research,.skills{grid-template-columns:1fr}
+  .ev.big{grid-column:auto}.ev.big .slot{aspect-ratio:4/3}
+  .ev.wide{flex-direction:column}.ev.wide .slot{flex:none;min-height:0;aspect-ratio:4/3}.ev.wide .body{padding:20px 22px 22px}
+  .award .txt{padding:34px 26px}.award .meta{gap:18px}
+  .tl::before{left:6px}
+  .job{grid-template-columns:1fr;gap:6px;padding-left:28px}
+  .job::after{left:1px}
+  .job .date{text-align:left;padding:0}
+  .certs ul{columns:1}
+  .portrait{width:min(230px,70%)}
+  .portrait .seal{left:-24px;bottom:14px;padding:10px 12px;max-width:190px}
+  .portrait .seal b{font-size:24px}.portrait .seal span{font-size:11px}
+  .hero{padding:44px 0 56px}
+  .q{padding:26px 22px}
+  .nav .btn span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#topo" class="logo">LL<span>.</span></a>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#conquistas">Conquistas</a></li>
+      <li><a href="#eventos">Eventos</a></li>
+      <li><a href="#trajetoria">Trajetória</a></li>
+      <li><a href="#pesquisa">Pesquisa</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <button class="btn solid sm" type="button" data-open-quick>⚡ <span>Versão rápida</span></button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="topo">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Direito · Tecnologia · Mercado de Capitais</span>
+      <h1>Lis<br>Loureiro<span>.</span></h1>
+      <p class="tagline">Transformo sistemas complexos em soluções claras, na interseção entre Direito e Tecnologia.</p>
+      <p class="desc">Bacharela em Direito, graduanda em Ciência da Computação e Assistente de Novos Negócios na VERT Capital. Pesquiso ética e inteligência artificial aplicadas ao Direito.</p>
+      <div class="ctas">
+        <a class="btn solid" href="#conquistas">Ver conquistas ↓</a>
+        <button class="btn" type="button" data-open-quick>⚡ Versão rápida para recrutador</button>
+      </div>
+      <div class="badges">
+        <span class="badge"><i>🥇</i> 1º lugar · Prêmio Danilo Doneda (ANPD)</span>
+        <span class="badge"><i>⚖️</i> Aprovada na OAB</span>
+        <span class="badge"><i>✦</i> Embaixadora Estudantil do Google 2026</span>
+      </div>
+    </div>
+    <div class="portrait rv">
+      <div class="ring"></div>
+      <div class="ph slot" data-label="Foto da Lis"><img src="assets/lis.jpg" alt="Foto de Lis Loureiro"></div>
+      <div class="seal"><b>2</b><span>graduações: Direito (Afya) e Ciência da Computação (UESB)</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats rv">
+  <div class="stat"><b><em class="n" data-count="1">1</em>º<small> lugar</small></b><span>entre 74 trabalhos de 51 instituições no prêmio da ANPD</span></div>
+  <div class="stat"><b><em class="n" data-count="2">2</em>+<small> anos</small></b><span>de experiência jurídica: VERT Capital, Justiça Federal e advocacia</span></div>
+  <div class="stat"><b data-count="2">2</b><span>pesquisas com bolsa de iniciação científica (UnB/PGFN e UESB)</span></div>
+  <div class="stat"><b>C2</b><span>de inglês, nível de proficiência mais alto</span></div>
+</div>
+
+<div class="reel" aria-label="Galeria de momentos">
+  <p class="reel-label">Momentos</p>
+  <div class="reel-track"><figure><img src="assets/eventos/ia-sem-filtros.jpg" alt="" loading="lazy"><figcaption>IA sem filtros · Google</figcaption></figure><figure><img src="assets/eventos/fainor.jpg" alt="" loading="lazy"><figcaption>Palestra na Fainor</figcaption></figure><figure><img src="assets/eventos/camara.jpg" alt="" loading="lazy"><figcaption>Câmara dos Deputados</figcaption></figure><figure><img src="assets/eventos/aula-engenharia.jpg" alt="" loading="lazy"><figcaption>Aula na Engenharia</figcaption></figure><figure><img src="assets/eventos/seminario.jpg" alt="" loading="lazy"><figcaption>Seminário de Pesquisa</figcaption></figure><figure><img src="assets/eventos/wit-csbc.jpg" alt="" loading="lazy"><figcaption>WIT · CSBC 2025</figcaption></figure><figure aria-hidden="true"><img src="assets/eventos/ia-sem-filtros.jpg" alt="" loading="lazy"><figcaption>IA sem filtros · Google</figcaption></figure><figure aria-hidden="true"><img src="assets/eventos/fainor.jpg" alt="" loading="lazy"><figcaption>Palestra na Fainor</figcaption></figure><figure aria-hidden="true"><img src="assets/eventos/camara.jpg" alt="" loading="lazy"><figcaption>Câmara dos Deputados</figcaption></figure><figure aria-hidden="true"><img src="assets/eventos/aula-engenharia.jpg" alt="" loading="lazy"><figcaption>Aula na Engenharia</figcaption></figure><figure aria-hidden="true"><img src="assets/eventos/seminario.jpg" alt="" loading="lazy"><figcaption>Seminário de Pesquisa</figcaption></figure><figure aria-hidden="true"><img src="assets/eventos/wit-csbc.jpg" alt="" loading="lazy"><figcaption>WIT · CSBC 2025</figcaption></figure></div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="wrap about">
+    <div class="rv">
+      <span class="eyebrow">Sobre mim</span>
+      <h2 class="h2">Onde o Direito encontra <em>o código</em>.</h2>
+      <p>Sou <b>bacharela em Direito pela Afya</b> e <b>graduanda em Ciência da Computação pela UESB</b>. Foi unindo essas duas áreas que encontrei minha vocação: entender o problema jurídico, as regras envolvidas e transformar isso em soluções e produtos que funcionam na prática.</p>
+      <p>Hoje atuo com <b>novos negócios no mercado de capitais</b>, acompanhando regulação (CVM e Banco Central), tokenização de ativos e a ponte entre as áreas jurídica, de compliance e de tecnologia.</p>
+      <p>Na pesquisa, estudo <b>ética e IA no Direito</b> e a aplicação de inteligência artificial com a PGFN. Também escrevo a newsletter <b>Readme.IA</b> e levo esses temas para estudantes em palestras e formações.</p>
+    </div>
+    <div class="facts rv">
+      <div class="fact"><small>Formação</small><div>Direito · Afya</div><p>Bacharela, aprovada no XLV Exame da OAB</p></div>
+      <div class="fact"><small>Formação</small><div>Ciência da Computação · UESB</div><p>Em andamento</p></div>
+      <div class="fact"><small>Idiomas</small><div>Inglês C2 · Espanhol A1</div></div>
+      <div class="fact"><small>Interesses</small><div>Regulação · LegalTech · Proteção de Dados · IA</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONQUISTAS -->
+<section id="conquistas" class="alt">
+  <div class="wrap">
+    <div class="rv"><span class="eyebrow">Conquistas recentes</span><h2 class="h2">Reconhecimento que <em>fala por si</em>.</h2></div>
+
+    <article class="award rv">
+      <div class="txt">
+        <span class="eyebrow">IV Prêmio Danilo Doneda · ANPD · 2026</span>
+        <h3><span>1º lugar</span> com pesquisa sobre anonimização de dados e IA</h3>
+        <p>Artigo premiado pela Autoridade Nacional de Proteção de Dados, que reconhece a produção científica em proteção de dados pessoais no Brasil. O prêmio foi entregue por Dora Doneda, filha de Danilo Doneda, pioneiro da área no país.</p>
+        <blockquote>"Anonimização sob pressão da inteligência artificial: a insuficiência do art. 12 da LGPD diante do risco de reidentificação e o RIPD como instrumento de governança dinâmica"</blockquote>
+        <div class="meta"><div><b>74</b><span>trabalhos inscritos</span></div><div><b>51</b><span>instituições de ensino</span></div><div><b>5</b><span>regiões do Brasil</span></div></div>
+      </div>
+      <div class="slot empty" data-label="Foto da cerimônia de premiação" aria-hidden="true"></div>
+    </article>
+
+    <div class="wins">
+      <div class="win rv"><div class="ic">⚖️</div><h4>Aprovada na OAB</h4><p>Aprovação no XLV Exame de Ordem, encerrando a graduação em Direito.</p></div>
+      <div class="win rv"><div class="ic">✦</div><h4>Embaixadora Estudantil do Google 2026</h4><p>Selecionada para o programa nacional, com foco em IA e no Google Gemini.</p></div>
+      <div class="win rv"><div class="ic">🤝</div><h4>Embaixadora AB2L GenZ Law</h4><p>Vertente acadêmica da Associação Brasileira de Lawtechs e Legaltechs.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTOS -->
+<section id="eventos">
+  <div class="wrap">
+    <div class="ev-head rv">
+      <div><span class="eyebrow">Eventos e comunidade</span><h2 class="h2">Levando Direito e Tecnologia <em>para mais gente</em>.</h2></div>
+      <p class="lead" style="max-width:380px;margin:0">Palestras, formações e congressos onde compartilho o que pesquiso e aprendo.</p>
+    </div>
+    <div class="events">
+      <article class="ev big rv">
+        <div class="slot" data-label="Foto da formação IA sem filtros"><img src="assets/eventos/ia-sem-filtros.jpg" alt="Lis conduzindo a formação IA sem filtros" loading="lazy"></div>
+        <div class="body">
+          <div class="tags"><span class="tag g">Instrutora</span><span class="tag">Google · Coletivo Lovelace</span></div>
+          <h4>"IA sem filtros": formação para estudantes do ensino médio</h4>
+          <p>Como Embaixadora Estudantil do Google, conduzi uma formação sobre riscos reais da IA, proteção de imagem, deepfakes e uso do Gemini e do NotebookLM nos estudos. A iniciativa foi do Coletivo Lovelace, em parceria com o projeto Meninas Programadoras, da USP.</p>
+          <span class="when">2026 · Embaixadores Estudantis do Google</span>
+        </div>
+      </article>
+      <article class="ev rv">
+        <div class="slot" data-label="Foto da palestra na Fainor"><img src="assets/eventos/fainor.jpg" alt="Palestra na Fainor" loading="lazy"></div>
+        <div class="body">
+          <div class="tags"><span class="tag g">Palestrante</span><span class="tag">Fainor</span></div>
+          <h4>Direito e Tecnologia na construção de produtos jurídicos</h4>
+          <p>Conversa com as turmas de Engenharia da Computação sobre IA, blockchain, tokenização e como transformar um problema real em produto.</p>
+          <span class="when">Setembro de 2026 · a convite da Profa. Dra. Ana Paula Sotero</span>
+        </div>
+      </article>
+      <article class="ev rv">
+        <div class="slot" data-label="Foto da aula expositiva"><img src="assets/eventos/aula-engenharia.jpg" alt="Aula expositiva para Engenharia da Computação" loading="lazy"></div>
+        <div class="body">
+          <div class="tags"><span class="tag g">Professora convidada</span></div>
+          <h4>Aulas expositivas para Engenharia da Computação</h4>
+          <p>Convidada duas vezes para ministrar aulas sobre a interseção entre Direito e Tecnologia.</p>
+          <span class="when">2025 e 2026</span>
+        </div>
+      </article>
+      <article class="ev rv">
+        <div class="slot" data-label="Foto do Seminário"><img src="assets/eventos/seminario.jpg" alt="VII Seminário de Pesquisa em Educação" loading="lazy"></div>
+        <div class="body">
+          <div class="tags"><span class="tag g">Apresentação</span><span class="tag">Pesquisa</span></div>
+          <h4>VII Seminário de Pesquisa em Educação</h4>
+          <p>Participação na Mesa 03, "Desenvolvimento da pesquisa na iniciação científica: relato de experiência", compartilhando a vivência como pesquisadora.</p>
+          <span class="when">2026</span>
+        </div>
+      </article>
+      <article class="ev rv">
+        <div class="slot" data-label="WIT · CSBC 2025"><img src="assets/eventos/wit-csbc.jpg" alt="WIT CSBC 2025" loading="lazy"></div>
+        <div class="body">
+          <div class="tags"><span class="tag g">Artigo aprovado</span><span class="tag">SBC</span></div>
+          <h4>WIT · CSBC 2025</h4>
+          <p>"Investigando o ingresso e a permanência feminina no curso de Ciência da Computação da UESB: uma análise dos últimos 10 anos", no Women in Information Technology do Congresso da SBC.</p>
+          <span class="when">2025</span>
+        </div>
+      </article>
+
+      <article class="ev wide rv">
+        <div class="slot" data-label="Foto da Câmara dos Deputados"><img src="assets/eventos/camara.jpg" alt="Grupo do Estágio-Visita em frente ao Congresso Nacional" loading="lazy"></div>
+        <div class="body">
+          <div class="tags"><span class="tag">Imersão</span><span class="tag">Brasília</span></div>
+          <h4>Estágio-Visita na Câmara dos Deputados</h4>
+          <p>Participação no programa de Estágio-Visita da Câmara dos Deputados, em Brasília.</p>
+          <span class="when">2025</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TRAJETÓRIA -->
+<section id="trajetoria" class="alt">
+  <div class="wrap">
+    <div class="rv"><span class="eyebrow">Trajetória</span><h2 class="h2">Experiência <em>profissional</em></h2></div>
+    <div class="tl">
+      <div class="job now rv"><div class="date">Fev 2026 · hoje</div><div class="card"><div class="org">VERT Capital</div><h4>Assistente de Novos Negócios</h4><p>Acompanhamento regulatório (CVM e Banco Central), análise de legislações sobre tokenização no mercado financeiro, ponte entre jurídico, compliance e tecnologia, e pesquisas sobre blockchain e criptoativos.</p></div></div>
+      <div class="job rv"><div class="date">Fev 2025 · Jan 2026</div><div class="card"><div class="org">VERT Capital</div><h4>Estagiária Jurídica</h4><p>Suporte jurídico em operações de mercado de capitais, análise regulatória, compliance de produtos digitais e estudos de tokenização de ativos. Efetivada após o estágio.</p></div></div>
+      <div class="job rv"><div class="date">Jul 2024 · Fev 2025</div><div class="card"><div class="org">Justiça Federal · TRF1</div><h4>Estagiária</h4><p>Pesquisa de legislação e jurisprudência, controle de prazos processuais, manutenção de bases de dados e redação de peças.</p></div></div>
+      <div class="job rv"><div class="date">Jun · Dez 2024</div><div class="card"><div class="org">CEPEDI · Ilhéus</div><h4>Residente em Software</h4><p>Ciência de dados aplicada a desafios práticos, empreendedorismo e projetos coletivos de tecnologia.</p></div></div>
+      <div class="job rv"><div class="date">Jun · Jul 2024</div><div class="card"><div class="org">Quadro e Lima Advogados</div><h4>Estagiária</h4><p>Análise de documentos processuais, controle de prazos, elaboração de peças e uso de PJe, e-SAJ e Projudi.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PESQUISA E PROJETOS -->
+<section id="pesquisa">
+  <div class="wrap">
+    <div class="rv"><span class="eyebrow">Pesquisa e projetos</span><h2 class="h2">Produção que une <em>teoria e prática</em>.</h2></div>
+    <div class="research">
+      <div class="rs rv"><span class="tag g" style="align-self:flex-start">Iniciação científica · desde 2025</span><h4>LABJUD · Laboratório Judicial (UnB/PGFN)</h4><p>Apoio a pesquisas de inteligência artificial aplicada ao campo jurídico, em parceria com a Procuradoria-Geral da Fazenda Nacional.</p></div>
+      <div class="rs rv"><span class="tag g" style="align-self:flex-start">Iniciação científica · desde 2025</span><h4>Ética e IA na formação em Computação (UESB)</h4><p>Investigação sobre como a ética é abordada na formação em Computação e nas produções tecnológicas ligadas à IA.</p></div>
+      <div class="rs rv"><span class="tag" style="align-self:flex-start">Projeto · Hackathon Replit</span><h4>Sentinela</h4><p>MVP que usa IA para analisar aplicações, apontar riscos de privacidade e relacionar evidências técnicas a normas como a LGPD e o ECA Digital.</p><a class="more" href="https://sentinela-web.replit.app" target="_blank" rel="noopener">Conhecer o projeto →</a></div>
+      <div class="rs rv"><span class="tag" style="align-self:flex-start">Newsletter no LinkedIn</span><h4>Readme.IA</h4><p>Edições sobre IA, regulação e carreira: análise regulatória com NotebookLM e Gemini, anonimização de dados, marca pessoal e mais.</p><a class="more" href="https://www.linkedin.com/in/lisloureiro/" target="_blank" rel="noopener">Ler no LinkedIn →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETÊNCIAS -->
+<section id="competencias" class="alt">
+  <div class="wrap">
+    <div class="rv"><span class="eyebrow">Competências</span><h2 class="h2">O que eu <em>levo para o time</em>.</h2></div>
+    <div class="skills">
+      <div class="sk rv"><h4>Jurídico</h4><ul><li>Análise jurídica</li><li>Direito regulatório</li><li>Compliance</li><li>LGPD</li><li>Redação processual</li><li>Pesquisa jurisprudencial</li></ul></div>
+      <div class="sk rv"><h4>Mercado</h4><ul><li>Mercado de capitais</li><li>Tokenização</li><li>Blockchain</li><li>Criptoativos</li><li>CVM e Banco Central</li></ul></div>
+      <div class="sk rv"><h4>Tecnologia</h4><ul><li>Python</li><li>SQL</li><li>Ciência de dados</li><li>IA generativa</li><li>Gemini e NotebookLM</li></ul></div>
+      <div class="sk rv"><h4>Ferramentas</h4><ul><li>PJe</li><li>e-SAJ</li><li>Projudi</li><li>Office 365</li></ul></div>
+    </div>
+    <div class="certs rv">
+      <h4>Certificações em destaque</h4>
+      <ul>
+        <li><b>IA aplicada ao Direito</b> · STF Educa</li>
+        <li><b>IA no Judiciário</b> · ITS Rio</li>
+        <li><b>IA no Legislativo</b> · ITS Rio</li>
+        <li><b>IA Generativa aplicada ao Direito</b> · Trybe, Jusbrasil, OAB SP e ITS</li>
+        <li><b>Introdução à Ciência de Dados</b> · Enap</li>
+        <li><b>Negociação e formação do contrato</b> · FGV</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contact" id="contato">
+  <div class="wrap rv">
+    <span class="eyebrow">Contato</span>
+    <h2>Vamos <em>conversar</em>?</h2>
+    <p>Interessada em oportunidades e projetos em direito regulatório, mercado de capitais, proteção de dados e tecnologia aplicada ao Direito.</p>
+    <div class="ctas">
+      <a class="btn gold" href="mailto:lisloureiro.sousa@gmail.com">Enviar e-mail</a>
+      <a class="btn" href="https://www.linkedin.com/in/lisloureiro/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://wa.me/5577991350500" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="info"><a href="mailto:lisloureiro.sousa@gmail.com">lisloureiro.sousa@gmail.com</a><a href="https://wa.me/5577991350500" target="_blank" rel="noopener">(77) 99135-0500</a></div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Lis Loureiro</footer>
+
+<!-- VERSÃO RÁPIDA -->
+<dialog id="quick" aria-labelledby="q-title">
+  <div class="q">
+    <div class="q-top"><span class="eyebrow">Versão rápida · 30 segundos</span><button class="x" type="button" data-close aria-label="Fechar">✕</button></div>
+    <div class="q-head">
+      <div class="slot" data-label=""><img src="assets/lis.jpg" alt=""></div>
+      <div><h3 id="q-title">Lis Loureiro</h3><p>Bacharela em Direito (aprovada na OAB) e graduanda em Ciência da Computação · Assistente de Novos Negócios na VERT Capital</p></div>
+    </div>
+    <h5>Destaques</h5>
+    <ul>
+      <li><b>1º lugar</b> no IV Prêmio Danilo Doneda (ANPD), entre 74 trabalhos de 51 instituições.</li>
+      <li>Mais de 2 anos de experiência jurídica: VERT Capital (efetivada), Justiça Federal (TRF1) e advocacia.</li>
+      <li>Pesquisa em IA aplicada ao Direito com a UnB/PGFN e Embaixadora Estudantil do Google 2026.</li>
+    </ul>
+    <h5>Áreas</h5>
+    <div class="chips"><span>Direito regulatório</span><span>Mercado de capitais</span><span>Tokenização</span><span>LGPD</span><span>IA no Direito</span></div>
+    <h5>Ferramentas e idiomas</h5>
+    <div class="chips"><span>Python</span><span>SQL</span><span>PJe · e-SAJ · Projudi</span><span>Inglês C2</span></div>
+    <div class="ctas">
+      <a class="btn solid sm" href="mailto:lisloureiro.sousa@gmail.com">E-mail</a>
+      <a class="btn sm" href="https://www.linkedin.com/in/lisloureiro/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn sm" href="https://wa.me/5577991350500" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</dialog>
+
+<div class="zoom" id="zoom"><img alt=""></div>
+
+<script>
+(() => {
+  // foto ausente vira um espaço reservado elegante
+  document.querySelectorAll('.slot img').forEach(img => {
+    const mark = () => { img.closest('.slot').classList.add('empty'); img.remove(); };
+    if (img.complete && img.naturalWidth === 0) mark(); else img.addEventListener('error', mark);
+  });
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+
+
+  // eventos começam o zoom lento quando entram na tela
+  const evio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in-view', e.isIntersecting)), { threshold: .25 });
+  document.querySelectorAll('.ev').forEach(el => evio.observe(el));
+  // contagem dos números
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, end = +el.dataset.count; if (reduce) return;
+    let n = 0; el.textContent = 0;
+    const step = () => { n++; el.textContent = n; if (n < end) setTimeout(step, 380); };
+    setTimeout(step, 250);
+  }), { threshold: .6 });
+  document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+  // leve parallax no retrato
+  const ph = document.querySelector('.portrait');
+  if (ph && !reduce) addEventListener('scroll', () => { const y = Math.min(scrollY, 600); ph.style.transform = `translateY(${y * -0.06}px)`; }, { passive: true });
+
+  const dlg = document.getElementById('quick');
+  document.querySelectorAll('[data-open-quick]').forEach(b => b.addEventListener('click', () => dlg.showModal()));
+  dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  const zoom = document.getElementById('zoom'), zi = zoom.querySelector('img');
+  document.addEventListener('click', e => {
+    const img = e.target.closest('.ev .slot img');
+    if (img) { zi.src = img.src; zoom.classList.add('on'); }
+  });
+  zoom.addEventListener('click', () => zoom.classList.remove('on'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') zoom.classList.remove('on'); });
+})();
+</script>
+</body>
+</html>
